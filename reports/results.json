@@ -1,0 +1,376 @@
+{
+  "config": {
+    "tuned": {
+      "beta": 4.0,
+      "lam": 0.3,
+      "dev_top1": 0.653,
+      "dev_items": 366,
+      "unseen_invalid_share": 0.0005,
+      "realword": true,
+      "realword_margin": 1.0,
+      "mlm_weight_by_model": {
+        "kanbert-mini": 0.05
+      }
+    },
+    "transformers": [
+      "kanbert-mini"
+    ]
+  },
+  "corpus": {
+    "train": {
+      "sentences": 6172,
+      "tokens": 37652,
+      "types": 12858,
+      "type_token_ratio": 0.3415,
+      "hapax_ratio_of_types": 0.6572,
+      "avg_aksharas_per_word": 3.21,
+      "avg_codepoints_per_word": 5.95
+    },
+    "dev": {
+      "sentences": 363,
+      "tokens": 2145,
+      "types": 1554,
+      "type_token_ratio": 0.7245,
+      "hapax_ratio_of_types": 0.8443,
+      "avg_aksharas_per_word": 3.16,
+      "avg_codepoints_per_word": 5.89
+    },
+    "test": {
+      "sentences": 726,
+      "tokens": 4533,
+      "types": 2752,
+      "type_token_ratio": 0.6071,
+      "hapax_ratio_of_types": 0.7929,
+      "avg_aksharas_per_word": 3.2,
+      "avg_codepoints_per_word": 5.91
+    },
+    "test_oov_rate": 0.25354823189800335
+  },
+  "tokenization": {
+    "kanbert-mini": {
+      "fertility": 1.6848688958383449,
+      "single_piece": 0.5939379360115468,
+      "unk_rate": 0.0
+    }
+  },
+  "morph": {
+    "gold_n": 72,
+    "root_acc_seed": 1.0,
+    "seg_acc_seed": 1.0,
+    "root_acc_induced_only": 0.8888888888888888,
+    "seg_acc_induced_only": 0.8888888888888888,
+    "oov_coverage": 0.13946869070208728,
+    "oov_coverage_induced_only": 0.13851992409867173,
+    "roots": 3973,
+    "boundary_fst": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "boundary_kanbert-mini": [
+      0.4074074074074074,
+      0.4714285714285714,
+      0.4370860927152318
+    ]
+  },
+  "lm_perplexity": {
+    "laplace1": 157.7416183260515,
+    "laplace2": 452.4040520722515,
+    "laplace3": 1098.3569041736441,
+    "addk1": 153.01065068218563,
+    "addk2": 188.39985314539962,
+    "addk3": 535.3298513449876,
+    "gt1": 155.12128718334958,
+    "gt2": 76.10815925268973,
+    "gt3": 75.29122338595158,
+    "kn1": 152.79621836849876,
+    "kn2": 71.2343891926247,
+    "kn3": 63.95026745224941
+  },
+  "gt_info": {
+    "1": {
+      "N1": 0,
+      "N2": 1797,
+      "N3": 798,
+      "p_unseen": 0.0,
+      "r*": {
+        "2": 1.39,
+        "3": 2.378,
+        "4": 3.407,
+        "5": 4.457,
+        "6": 5.519,
+        "7": 6.589
+      }
+    },
+    "2": {
+      "N1": 14802,
+      "N2": 3278,
+      "N3": 1027,
+      "p_unseen": 0.3378,
+      "r*": {
+        "1": 0.413,
+        "2": 1.167,
+        "3": 2.017,
+        "4": 2.906,
+        "5": 3.815,
+        "6": 4.736
+      }
+    },
+    "3": {
+      "N1": 26316,
+      "N2": 2549,
+      "N3": 649,
+      "p_unseen": 0.6005,
+      "r*": {
+        "1": 0.192,
+        "2": 0.756,
+        "3": 1.623,
+        "4": 2.947,
+        "5": 3.889,
+        "6": 4.844
+      }
+    }
+  },
+  "morph_lm": {
+    "word_ppl": 63.95026745224941,
+    "morph_ppl_per_word": 115.95776919255403,
+    "word_oov": 0.3271564085594529,
+    "morph_oov": 0.23699421965317918
+  },
+  "mlm_pseudo_ppl": {
+    "kanbert-mini": 161035.8785236801
+  },
+  "noisy_set": {
+    "sentences": 726,
+    "errors": 777,
+    "realword_errors": 39,
+    "types": {
+      "vowel_length": 215,
+      "akshara_duplicate": 41,
+      "akshara_delete": 67,
+      "random_consonant": 86,
+      "aspiration_or_place": 162,
+      "anusvara": 53,
+      "vowel_drop": 43,
+      "gemination": 65,
+      "transpose": 45
+    }
+  },
+  "detection": {
+    "Dictionary lookup only (baseline)": {
+      "P": 0.4806594800253646,
+      "R": 0.9755469755469756,
+      "F1": 0.6440101954120646,
+      "false_alarm_rate": 0.2423076923076923
+    },
+    "Dictionary + FST morphology": {
+      "P": 0.5121443442054129,
+      "R": 0.9498069498069498,
+      "F1": 0.6654643823264201,
+      "false_alarm_rate": 0.20798816568047337
+    },
+    "+ 'unknown word' filter (no candidate within distance 1.0)": {
+      "P": 0.574585635359116,
+      "R": 0.803088803088803,
+      "F1": 0.6698872785829307,
+      "false_alarm_rate": 0.1366863905325444
+    },
+    "+ real-word detection with KN trigram context": {
+      "P": 0.5753676470588235,
+      "R": 0.8056628056628057,
+      "F1": 0.6713136729222521,
+      "false_alarm_rate": 0.1366863905325444
+    },
+    "Auto-correct subset (correction beats 'keep as typed')": {
+      "P": 0.8626262626262626,
+      "R": 0.5495495495495496,
+      "F1": 0.6713836477987422,
+      "false_alarm_rate": 0.020118343195266272
+    }
+  },
+  "retrieval": {
+    "SymSpell, code-point deletes (d<=2)": {
+      "recall": 0.6680216802168022,
+      "avg_candidates": 21.01219512195122,
+      "ms": 0.1817043557722717
+    },
+    "SymSpell, code-point deletes (d<=2) + morph-factored": {
+      "recall": 0.6951219512195121,
+      "avg_candidates": 23.077235772357724,
+      "ms": 0.3069907346069005
+    },
+    "SymSpell, AKSHARA deletes (d<=2)": {
+      "recall": 0.6910569105691057,
+      "avg_candidates": 85.40785907859079,
+      "ms": 0.48000605771858196
+    },
+    "SymSpell, AKSHARA deletes (d<=2) + morph-factored": {
+      "recall": 0.7168021680216802,
+      "avg_candidates": 87.43766937669376,
+      "ms": 0.5876956593376511
+    },
+    "TF-IDF char n-grams + cosine (top 40)": {
+      "recall": 0.6815718157181572,
+      "avg_candidates": 40.0,
+      "ms": 2.3449946871294887
+    },
+    "TF-IDF char n-grams + cosine (top 40) + morph-factored": {
+      "recall": 0.7073170731707317,
+      "avg_candidates": 42.05149051490515,
+      "ms": 2.4715490780548675
+    }
+  },
+  "correction": {
+    "levenshtein_freq": {
+      "top1": 0.5420054200542005,
+      "top5": 0.6382113821138211,
+      "mrr": 0.5861646223785466,
+      "n": 738
+    },
+    "Weighted akshara distance only": {
+      "top1": 0.6382113821138211,
+      "top5": 0.7005420054200542,
+      "mrr": 0.6644217525121586,
+      "n": 738,
+      "ms_per_word": 0.0028868677816416837
+    },
+    "+ unigram LM (noisy channel)": {
+      "top1": 0.6449864498644986,
+      "top5": 0.6924119241192412,
+      "mrr": 0.6660021625468778,
+      "n": 738,
+      "ms_per_word": 0.0428003347339992
+    },
+    "+ Laplace trigram": {
+      "top1": 0.6341463414634146,
+      "top5": 0.6883468834688347,
+      "mrr": 0.6593996256156028,
+      "n": 738,
+      "ms_per_word": 0.05134366715180518
+    },
+    "+ Good-Turing/Katz trigram": {
+      "top1": 0.6666666666666666,
+      "top5": 0.7046070460704607,
+      "mrr": 0.6819564004463571,
+      "n": 738,
+      "ms_per_word": 0.08492062731486995
+    },
+    "+ Kneser-Ney trigram": {
+      "top1": 0.6612466124661247,
+      "top5": 0.7032520325203252,
+      "mrr": 0.6801560296666199,
+      "n": 738,
+      "ms_per_word": 0.09634113570215902
+    },
+    "+ Kneser-Ney trigram, same subset": {
+      "top1": 0.605,
+      "top5": 0.625,
+      "mrr": 0.6166122337092731,
+      "n": 400,
+      "ms_per_word": 0.07601678371429443
+    },
+    "+ kanbert-mini masked LM": {
+      "top1": 0.5625,
+      "top5": 0.62,
+      "mrr": 0.5895644412954194,
+      "n": 400,
+      "ms_per_word": 9.631343483924866
+    },
+    "+ hybrid KN + 0.05 x kanbert-mini": {
+      "top1": 0.605,
+      "top5": 0.6275,
+      "mrr": 0.6162971230158729,
+      "n": 400,
+      "ms_per_word": 8.879787921905518
+    },
+    "kn3_without_morph_candidates": {
+      "top1": 0.6422764227642277,
+      "top5": 0.6788617886178862,
+      "mrr": 0.6585906245967219,
+      "n": 738
+    }
+  },
+  "hybrid_weight": {
+    "kanbert-mini": 0.05
+  },
+  "end_to_end": {
+    "KN trigram (non-word only) [726]": {
+      "word_acc_before": 0.813086360356026,
+      "word_acc_after": 0.8927110897281694,
+      "errors_fixed": 399,
+      "new_errors": 68,
+      "sentences": 726
+    },
+    "KN trigram + real-word [726]": {
+      "word_acc_before": 0.813086360356026,
+      "word_acc_after": 0.8931922059177291,
+      "errors_fixed": 401,
+      "new_errors": 68,
+      "sentences": 726
+    },
+    "KN trigram + real-word [400]": {
+      "word_acc_before": 0.7430167597765364,
+      "word_acc_after": 0.8449720670391061,
+      "errors_fixed": 177,
+      "new_errors": 31,
+      "sentences": 400
+    },
+    "hybrid KN + 0.05 x kanbert-mini [400]": {
+      "word_acc_before": 0.7430167597765364,
+      "word_acc_after": 0.8428770949720671,
+      "errors_fixed": 181,
+      "new_errors": 38,
+      "sentences": 400
+    }
+  },
+  "nextword": {
+    "Laplace trigram": {
+      "top1": 0.12396694214876033,
+      "top5": 0.174931129476584,
+      "mrr": 0.14790600813328084,
+      "n": 1452,
+      "ms": 0.17517837939511974
+    },
+    "Good-Turing/Katz trigram": {
+      "top1": 0.11707988980716254,
+      "top5": 0.17148760330578514,
+      "mrr": 0.14243435436617252,
+      "n": 1452,
+      "ms": 0.2807482214998608
+    },
+    "Kneser-Ney bigram": {
+      "top1": 0.09779614325068871,
+      "top5": 0.1659779614325069,
+      "mrr": 0.12766080720626172,
+      "n": 1452,
+      "ms": 0.27541040389005805
+    },
+    "Kneser-Ney trigram": {
+      "top1": 0.12258953168044077,
+      "top5": 0.1825068870523416,
+      "mrr": 0.14891474266474264,
+      "n": 1452,
+      "ms": 0.3791663272321717
+    },
+    "kanbert-mini rerank": {
+      "top1": 0.065,
+      "top5": 0.125,
+      "mrr": 0.09373809523809523,
+      "n": 400,
+      "ms": 13.943267464637756
+    },
+    "kanbert-mini generate": {
+      "top1": 0.0525,
+      "top5": 0.1,
+      "mrr": 0.07333829365079364,
+      "n": 400,
+      "ms": 3.7254059314727783
+    }
+  },
+  "ksr": {
+    "Frequency-only completion (no LM)": 0.3274872448979592,
+    "Laplace trigram": 0.3762755102040817,
+    "Kneser-Ney trigram": 0.3698979591836735,
+    "kanbert-mini rerank": 0.3302752293577982
+  }
+}

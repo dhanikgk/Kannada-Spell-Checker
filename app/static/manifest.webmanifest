@@ -1,0 +1,9 @@
+{
+  "name": "Akshara - Kannada keyboard",
+  "short_name": "Akshara",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6f1e7",
+  "theme_color": "#0f6b5c",
+  "icons": [{"src": "/static/icon.svg", "sizes": "any", "type": "image/svg+xml"}]
+}

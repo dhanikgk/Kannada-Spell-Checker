@@ -1,0 +1,29 @@
+{
+  "train": {
+    "sentences": 6172,
+    "tokens": 37652,
+    "types": 12858,
+    "type_token_ratio": 0.3415,
+    "hapax_ratio_of_types": 0.6572,
+    "avg_aksharas_per_word": 3.21,
+    "avg_codepoints_per_word": 5.95
+  },
+  "dev": {
+    "sentences": 363,
+    "tokens": 2145,
+    "types": 1554,
+    "type_token_ratio": 0.7245,
+    "hapax_ratio_of_types": 0.8443,
+    "avg_aksharas_per_word": 3.16,
+    "avg_codepoints_per_word": 5.89
+  },
+  "test": {
+    "sentences": 726,
+    "tokens": 4533,
+    "types": 2752,
+    "type_token_ratio": 0.6071,
+    "hapax_ratio_of_types": 0.7929,
+    "avg_aksharas_per_word": 3.2,
+    "avg_codepoints_per_word": 5.91
+  }
+}

@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+preds/
+data/raw/*.bz2
+data/raw/kn.txt

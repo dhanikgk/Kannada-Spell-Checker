@@ -1,0 +1,12 @@
+{
+  "beta": 4.0,
+  "lam": 0.3,
+  "dev_top1": 0.653,
+  "dev_items": 366,
+  "unseen_invalid_share": 0.0005,
+  "realword": true,
+  "realword_margin": 1.0,
+  "mlm_weight_by_model": {
+    "kanbert-mini": 0.05
+  }
+}

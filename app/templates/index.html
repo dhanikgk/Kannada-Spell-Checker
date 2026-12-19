@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="kn" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f6b5c">
+<link rel="manifest" href="/manifest.webmanifest">
+<title>Akshara · ಕನ್ನಡ keyboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Tamma+2:wght@500;700&family=Noto+Sans+Kannada:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f6f1e7; --ink:#1f1b16; --muted:#6f665a; --line:#e2d9c8; --card:#fffdf8;
+    --accent:#0f6b5c; --accent-soft:#d8ece7; --err:#c2410c; --soft:#e2a07a; --rw:#b7791f; --unk:#8a8175;
+    --key:#fffaf0; --key-edge:#d6cab4; --kn:"Noto Sans Kannada","Baloo Tamma 2",sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 "IBM Plex Sans",system-ui,sans-serif}
+  header{display:flex;align-items:baseline;gap:14px;padding:18px 24px 6px;flex-wrap:wrap}
+  header h1{margin:0;font:700 30px "Baloo Tamma 2",var(--kn)}
+  header h1 span{color:var(--accent)}
+  header p{margin:0;color:var(--muted)}
+  main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;padding:10px 24px 28px;max-width:1360px}
+  @media (max-width:980px){main{grid-template-columns:1fr;padding:8px 10px 20px}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+  .toolbar{display:flex;gap:10px 14px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:#fff}
+  .seg button{border:0;background:transparent;padding:6px 13px;font:500 13px "IBM Plex Sans";color:var(--muted);cursor:pointer}
+  .seg button.on{background:var(--accent);color:#fff}
+  .seg button:disabled{opacity:.35;cursor:not-allowed}
+  .btn{border:1px solid var(--accent);background:#fff;color:var(--accent);border-radius:999px;padding:6px 14px;font:600 13px "IBM Plex Sans";cursor:pointer}
+  .btn.solid{background:var(--accent);color:#fff}
+  label.tog{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--muted);cursor:pointer}
+  .editor{position:relative}
+  textarea{width:100%;min-height:130px;resize:vertical;border:1px solid var(--line);border-radius:10px;padding:12px 14px;
+           font:22px/1.7 var(--kn);background:#fff;color:var(--ink);outline:none}
+  textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+  .hint{font-size:12px;color:var(--muted);margin:6px 2px 0}
+  .hint kbd{font:11px "IBM Plex Mono";background:#efe7d6;border-radius:4px;padding:1px 5px}
+  .label{font:600 11px "IBM Plex Sans";letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
+  #preview{font:21px/2 var(--kn);min-height:44px;padding:4px 2px;word-wrap:break-word}
+  #preview .w{border-radius:4px;padding:0 1px}
+  #preview .nonword,#preview .realword,#preview .unknown{cursor:pointer;text-underline-offset:6px}
+  #preview .nonword{text-decoration:underline wavy var(--err)}
+  #preview .soft{text-decoration:underline wavy var(--soft)}
+  #preview .realword{text-decoration:underline wavy var(--rw)}
+  #preview .unknown{text-decoration:underline dotted var(--unk)}
+  #preview .w:hover{background:var(--accent-soft)}
+  #pop{position:absolute;display:none;z-index:9;background:#fff;border:1px solid var(--line);border-radius:12px;
+       box-shadow:0 12px 30px rgba(40,30,10,.15);padding:10px;min-width:230px}
+  #pop .s{display:block;width:100%;text-align:left;border:0;background:none;font:20px var(--kn);padding:4px 8px;border-radius:6px;cursor:pointer}
+  #pop .s:hover{background:var(--accent-soft)}
+  #pop .meta{font-size:12px;color:var(--muted);margin:6px 8px 2px}
+  #pop .add{margin-top:6px;font:500 12px "IBM Plex Sans";border:1px dashed var(--line);background:none;padding:5px 8px;border-radius:6px;cursor:pointer;width:100%}
+  /* suggestion / candidate bar */
+  .bar{display:flex;gap:6px;margin:12px 0 8px;min-height:50px;align-items:stretch}
+  .bar .roman{display:flex;align-items:center;padding:0 10px;font:15px "IBM Plex Mono";color:var(--accent);background:var(--accent-soft);border-radius:10px;white-space:nowrap}
+  .chip{flex:1;min-width:0;min-height:48px;border:1px solid var(--line);background:#fff;border-radius:10px;font:20px var(--kn);cursor:pointer;color:var(--ink);
+        position:relative;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 8px}
+  .chip:hover{border-color:var(--accent);color:var(--accent)}
+  .chip.first{border-color:var(--accent);background:#f3faf8}
+  .chip.fix{border-color:var(--err);color:var(--err)}
+  .chip small{position:absolute;top:2px;left:6px;font:10px "IBM Plex Mono";color:var(--muted)}
+  .chip i{position:absolute;bottom:1px;right:6px;font:normal 9px "IBM Plex Sans";color:var(--muted)}
+  /* keyboard */
+  .kb{display:grid;gap:5px;user-select:none}
+  .row{display:flex;gap:4px;flex-wrap:nowrap}
+  .k{flex:1;min-width:0;height:46px;padding:0 2px;border:1px solid var(--key-edge);border-bottom-width:3px;border-radius:9px;
+     background:var(--key);font:19px var(--kn);cursor:pointer;color:var(--ink);touch-action:manipulation}
+  .k:active{transform:translateY(1px);border-bottom-width:2px}
+  .k.v{background:#f3efe4;color:var(--accent)}
+  .k.asp{color:#8f8576;font-size:17px}
+  .k.fn{font:500 13px "IBM Plex Sans";background:#efe7d6;flex:1.4}
+  .k.space{flex:5;font:500 13px "IBM Plex Sans"}
+  .k.lat{font:500 17px "IBM Plex Sans"}
+  .k.on{background:var(--accent);color:#fff}
+  .gap{width:6px;flex:0 0 6px}
+  aside .stat{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding:5px 0;font-size:13px}
+  aside .legend span{display:inline-block;margin-right:10px;font-size:13px}
+  .u1{text-decoration:underline wavy var(--err)} .u4{text-decoration:underline wavy var(--soft)}
+  .u2{text-decoration:underline wavy var(--rw)} .u3{text-decoration:underline dotted var(--unk)}
+  #analysis{font:16px var(--kn);min-height:24px}
+  #trIn{width:100%;min-height:80px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:16px "IBM Plex Sans",var(--kn);resize:vertical}
+  #trOut{font:19px/1.7 var(--kn);min-height:40px;padding:6px 2px;white-space:pre-wrap}
+  #trMsg{font-size:12px;color:var(--muted)}
+  .rowflex{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+  select{border:1px solid var(--line);border-radius:8px;padding:5px 8px;font:13px "IBM Plex Sans";background:#fff}
+  #toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 16px;border-radius:999px;
+         font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+</style>
+</head>
+<body class="notranslate">
+<header>
+  <h1>ಅಕ್ಷರ <span>Akshara</span></h1>
+  <p>Kannada keyboard · phonetic typing · spell-check · prediction · translation</p>
+</header>
+<main>
+  <section class="card">
+    <div class="toolbar">
+      <div class="seg" id="modeSeg" title="How you type">
+        <button data-m="phonetic" class="on">English → ಕನ್ನಡ</button>
+        <button data-m="kn">ಕನ್ನಡ keys</button>
+      </div>
+      <div class="seg" id="engineSeg" title="What ranks corrections & predictions">
+        <button data-e="classical" class="on">Classical</button>
+        <button data-e="transformer">Transformer</button>
+        <button data-e="hybrid">Hybrid</button>
+      </div>
+      <label class="tog"><input type="checkbox" id="auto" checked> Auto-correct on space</label>
+      <button class="btn" id="fixAll">✓ Fix all</button>
+      <button class="btn" id="copyBtn">Copy</button>
+    </div>
+    <div class="editor"><textarea id="ta" spellcheck="false" autocomplete="off" autocapitalize="off"
+      placeholder="Type in English letters: naanu bengalurinalli iddene …"></textarea></div>
+    <div class="hint" id="hint"></div>
+    <div class="bar" id="bar"></div>
+    <div class="kb" id="kb"></div>
+    <div class="label">Checked text — click an underlined word</div>
+    <div id="preview"></div>
+  </section>
+  <aside>
+    <div class="card">
+      <div class="label" style="margin-top:0">Translate</div>
+      <div class="rowflex" style="margin-top:0">
+        <select id="trDir"><option value="en-kn">English → ಕನ್ನಡ</option><option value="kn-en">ಕನ್ನಡ → English</option></select>
+        <button class="btn solid" id="trBtn">Translate</button>
+        <button class="btn" id="trIns">Insert ↵</button>
+      </div>
+      <textarea id="trIn" style="margin-top:8px" placeholder="Where is the bus stand?"></textarea>
+      <div id="trOut"></div>
+      <div id="trMsg"></div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <div class="label" style="margin-top:0">Legend</div>
+      <div class="legend"><span class="u1">error</span><span class="u4">possible error</span><span class="u2">wrong word</span><span class="u3">unknown</span></div>
+      <div class="label">Morphology of last word</div>
+      <div id="analysis">—</div>
+      <div class="label">Engine</div>
+      <div id="stats"></div>
+      <div class="stat"><span>check / suggest</span><b id="lat">–</b></div>
+    </div>
+  </aside>
+</main>
+<div id="pop"></div>
+<div id="toast"></div>
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const ta = $('#ta'), preview = $('#preview'), pop = $('#pop'), bar = $('#bar'), kb = $('#kb');
+let engine = 'classical', mode = 'phonetic', roman = '', cands = [], shift = false;
+let checkTimer, sugTimer, romTimer, lastTokens = [], suggestions = [], partial = '', latC = '–', latS = '–';
+
+async function api(path, body){
+  const r = await fetch(path, body ? {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)} : {});
+  return r.json();
+}
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(m){ const t = $('#toast'); t.textContent = m; t.style.opacity = 1; setTimeout(() => t.style.opacity = 0, 1800); }
+
+/* ---------------- text editing helpers ---------------- */
+function insert(s){
+  const st = ta.selectionStart, en = ta.selectionEnd;
+  ta.value = ta.value.slice(0, st) + s + ta.value.slice(en);
+  ta.selectionStart = ta.selectionEnd = st + s.length;
+  changed();
+}
+function backspace(){
+  const p = ta.selectionStart; if (!p) return;
+  // delete one code point (so ಕಾ -> ಕ, like a native Kannada keyboard)
+  ta.value = ta.value.slice(0, p - 1) + ta.value.slice(ta.selectionEnd);
+  ta.selectionStart = ta.selectionEnd = p - 1; changed();
+}
+function beforeCaret(){ return ta.value.slice(0, ta.selectionStart); }
+
+/* ---------------- Kannada keyboard (akshara-aware) ---------------- */
+const VOWELS = [['ಅ',''],['ಆ','ಾ'],['ಇ','ಿ'],['ಈ','ೀ'],['ಉ','ು'],['ಊ','ೂ'],['ಋ','ೃ'],['ಎ','ೆ'],['ಏ','ೇ'],['ಐ','ೈ'],['ಒ','ೊ'],['ಓ','ೋ'],['ಔ','ೌ']];
+const KROWS = [
+  ['ಕ','*ಖ','ಗ','*ಘ','*ಙ','|','ಚ','*ಛ','ಜ','*ಝ','*ಞ'],
+  ['ಟ','*ಠ','ಡ','*ಢ','ಣ','|','ತ','*ಥ','ದ','*ಧ','ನ'],
+  ['ಪ','*ಫ','ಬ','*ಭ','ಮ','|','ಯ','ರ','ಲ','ವ','ಶ','ಷ','ಸ','ಹ','ಳ'],
+];
+const isCons = ch => ch >= 'ಕ' && ch <= 'ಹ' || ch === 'ೞ';
+function lastIsBareConsonant(){ const b = beforeCaret(); return b.length && isCons(b[b.length - 1]); }
+
+function buildKannada(){
+  kb.innerHTML = '';
+  const vrow = document.createElement('div'); vrow.className = 'row'; vrow.id = 'vrow';
+  VOWELS.forEach(([ind, sign]) => { const b = key(ind, 'v', () => vowel(ind, sign)); b.dataset.ind = ind; b.dataset.sign = sign; vrow.appendChild(b); });
+  kb.appendChild(vrow);
+  KROWS.forEach(r => {
+    const row = document.createElement('div'); row.className = 'row';
+    r.forEach(c => { if (c === '|') { const g = document.createElement('span'); g.className = 'gap'; row.appendChild(g); return; }
+      const asp = c[0] === '*', ch = asp ? c.slice(1) : c; row.appendChild(key(ch, asp ? 'asp' : '', () => insert(ch))); });
+    kb.appendChild(row);
+  });
+  const r5 = document.createElement('div'); r5.className = 'row';
+  [['್','v',() => insert('್')], ['ಂ','v',() => insert('ಂ')], ['ಃ','v',() => insert('ಃ')], ['ಕ್ಷ','',() => insert('ಕ್ಷ')], ['ಜ್ಞ','',() => insert('ಜ್ಞ')],
+   ['⌫','fn',backspace], ['space','space',() => space()], ['.','fn',() => insert('. ')], [',','fn',() => insert(', ')], ['?','fn',() => insert('? ')], ['↵','fn',() => insert('\n')]]
+    .forEach(([t, c, f]) => r5.appendChild(key(t, c, f)));
+  kb.appendChild(r5);
+  refreshVowelKeys();
+}
+function vowel(ind, sign){
+  if (lastIsBareConsonant()) { if (sign) insert(sign); }   // ಕ + ಆ -> ಕಾ ;  ಕ + ಅ -> ಕ
+  else insert(ind);
+}
+function refreshVowelKeys(){
+  if (mode !== 'kn') return;
+  const b = beforeCaret(), cons = lastIsBareConsonant() ? b[b.length - 1] : '';
+  $$('#vrow .k').forEach(k => { k.textContent = cons ? cons + k.dataset.sign : k.dataset.ind; });
+  const vk = $$('.k').find(k => k.textContent.endsWith('್') && k.textContent.length <= 2);
+  if (vk) vk.textContent = cons ? cons + '್' : '್';
+}
+
+/* ---------------- English (QWERTY) on-screen keyboard ---------------- */
+function buildLatin(){
+  kb.innerHTML = '';
+  ['qwertyuiop','asdfghjkl','zxcvbnm'].forEach((r, i) => {
+    const row = document.createElement('div'); row.className = 'row';
+    if (i === 2) row.appendChild(key('⇧', 'fn' + (shift ? ' on' : ''), () => { shift = !shift; buildLatin(); }));
+    [...r].forEach(ch => { const c = shift ? ch.toUpperCase() : ch; row.appendChild(key(c, 'lat', () => { typeRoman(c); if (shift) { shift = false; buildLatin(); } })); });
+    if (i === 2) row.appendChild(key('⌫', 'fn', () => roman ? setRoman(roman.slice(0, -1)) : backspace()));
+    kb.appendChild(row);
+  });
+  const r = document.createElement('div'); r.className = 'row';
+  [['1–6 pick','fn',() => {}], ['space','space',() => space()], ['.','fn',() => { commitRoman(); insert('. '); }], ['?','fn',() => { commitRoman(); insert('? '); }], ['↵','fn',() => { commitRoman(); insert('\n'); }]]
+    .forEach(([t, c, f]) => r.appendChild(key(t, c, f)));
+  kb.appendChild(r);
+}
+function key(label, cls, fn){
+  const b = document.createElement('button'); b.className = 'k ' + (cls || ''); b.textContent = label;
+  b.addEventListener('mousedown', e => e.preventDefault());       // keep focus/caret in the editor
+  b.addEventListener('click', () => { fn(); ta.focus(); }); return b;
+}
+
+/* ---------------- phonetic composition ---------------- */
+function typeRoman(c){ setRoman(roman + c); }
+function setRoman(r){
+  roman = r; renderBar();
+  clearTimeout(romTimer);
+  if (!roman) { cands = []; renderBar(); return; }
+  romTimer = setTimeout(async () => {
+    const want = roman, res = await api('/api/phonetic', {roman: want, context: beforeCaret()});
+    if (want === roman) { cands = res.candidates; latS = res.ms + ' ms'; renderBar(); }
+  }, 40);
+}
+async function commitRoman(i = 0){
+  if (!roman) return false;
+  let list = cands;
+  if (!list.length) list = (await api('/api/phonetic', {roman, context: beforeCaret()})).candidates;
+  const w = (list[i] || list[0] || {word: roman}).word;
+  roman = ''; cands = []; insert(w); return true;
+}
+async function space(){
+  if (mode === 'phonetic' && roman) { await commitRoman(0); insert(' '); return; }
+  if ($('#auto').checked) await autocorrectLastWord();
+  insert(' ');
+}
+
+/* ---------------- bar: phonetic candidates OR suggestions ---------------- */
+function renderBar(){
+  bar.innerHTML = '';
+  if (mode === 'phonetic' && roman){
+    const r = document.createElement('div'); r.className = 'roman'; r.textContent = roman; bar.appendChild(r);
+    (cands.length ? cands : [{word:'…', kind:''}]).slice(0, 6).forEach((c, i) => {
+      const b = document.createElement('button'); b.className = 'chip' + (i === 0 ? ' first' : '');
+      b.innerHTML = `<small>${i + 1}</small>${esc(c.word)}<i>${esc(c.kind || '')}</i>`;
+      b.addEventListener('mousedown', e => e.preventDefault());
+      b.onclick = () => { commitRoman(i).then(() => insert(' ')); ta.focus(); };
+      bar.appendChild(b);
+    });
+    return;
+  }
+  for (let i = 0; i < 3; i++){
+    const w = suggestions[i], b = document.createElement('button');
+    b.className = 'chip' + (i === 0 && fixFirst ? ' fix' : '');
+    b.textContent = w || '';
+    b.addEventListener('mousedown', e => e.preventDefault());
+    b.onclick = () => { if (w) pick(w); ta.focus(); };
+    bar.appendChild(b);
+  }
+}
+let fixFirst = false;
+async function runSuggest(){
+  const r = await api('/api/suggest', {text: beforeCaret(), engine});
+  suggestions = r.suggestions; partial = r.partial; latS = r.ms + ' ms';
+  fixFirst = !!(r.partial && lastTokens.some(t => t.token === r.partial && t.flag));
+  if (!roman) renderBar(); showLat();
+}
+function pick(word){
+  const pos = ta.selectionStart, start = pos - partial.length;
+  ta.value = ta.value.slice(0, start) + word + ' ' + ta.value.slice(pos);
+  ta.selectionStart = ta.selectionEnd = start + word.length + 1; changed();
+}
+
+/* ---------------- physical keyboard ---------------- */
+ta.addEventListener('keydown', async e => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (mode === 'phonetic'){
+    if (/^[a-zA-Z]$/.test(e.key)) { e.preventDefault(); typeRoman(e.key); return; }
+    if (roman){
+      if (/^[1-6]$/.test(e.key)) { e.preventDefault(); await commitRoman(+e.key - 1); insert(' '); return; }
+      if (e.key === 'Backspace') { e.preventDefault(); setRoman(roman.slice(0, -1)); return; }
+      if (e.key === 'Escape') { e.preventDefault(); setRoman(''); return; }
+      if (e.key === ' ') { e.preventDefault(); await commitRoman(0); insert(' '); return; }
+      if (e.key === 'Enter') { e.preventDefault(); await commitRoman(0); return; }
+      if (e.key.length === 1) { e.preventDefault(); await commitRoman(0); insert(e.key); return; }
+    }
+  }
+  if (e.key === ' ' && $('#auto').checked) { e.preventDefault(); await autocorrectLastWord(); insert(' '); }
+});
+ta.addEventListener('input', changed);
+ta.addEventListener('click', () => { changed(); });
+ta.addEventListener('keyup', e => { if (e.key.startsWith('Arrow')) changed(); });
+
+function changed(){
+  refreshVowelKeys();
+  clearTimeout(checkTimer); clearTimeout(sugTimer);
+  checkTimer = setTimeout(runCheck, 250); sugTimer = setTimeout(runSuggest, 90);
+}
+function showLat(){ $('#lat').textContent = `${latC} / ${latS}`; }
+
+/* ---------------- spell check ---------------- */
+async function runCheck(){
+  const text = ta.value;
+  if (!text.trim()) { preview.innerHTML = ''; lastTokens = []; return; }
+  const r = await api('/api/check', {text, engine});
+  lastTokens = r.tokens; latC = r.ms + ' ms'; showLat();
+  let html = '', pos = 0; const norm = text.normalize('NFC').replace(/[‌‍]/g, '');
+  r.tokens.forEach((t, i) => {
+    const j = norm.indexOf(t.token, pos);
+    if (j >= 0) { html += esc(norm.slice(pos, j)); pos = j + t.token.length; } else html += ' ';
+    const cls = t.flag === 'non-word' ? 'nonword' : t.flag === 'uncertain' ? 'nonword soft' : t.flag === 'real-word' ? 'realword' : t.flag === 'unknown' ? 'unknown' : '';
+    html += `<span class="w ${cls}" data-i="${i}">${esc(t.token)}</span>`;
+  });
+  preview.innerHTML = html.replace(/\n/g, '<br>');
+  const words = r.tokens.filter(t => t.aksharas);
+  if (words.length) { const w = words[words.length - 1]; $('#analysis').textContent = w.analysis || (w.token + ' — no analysis'); }
+}
+async function autocorrectLastWord(){
+  const m = beforeCaret().match(/(\S+)$/); if (!m) return;
+  const r = await api('/api/check', {text: beforeCaret(), engine});
+  const t = r.tokens.slice().reverse().find(x => x.token === m[1].normalize('NFC'));
+  if (t && t.auto && t.suggestions.length){
+    const end = ta.selectionStart, start = end - m[1].length;
+    ta.value = ta.value.slice(0, start) + t.suggestions[0] + ta.value.slice(end);
+    ta.selectionStart = ta.selectionEnd = start + t.suggestions[0].length;
+    toast(`${m[1]} → ${t.suggestions[0]}`);
+  }
+}
+preview.addEventListener('click', e => {
+  const el = e.target.closest('.w'); if (!el) return;
+  const t = lastTokens[+el.dataset.i]; if (!t || !t.aksharas) return;
+  const rect = el.getBoundingClientRect();
+  pop.innerHTML = (t.suggestions.length ? t.suggestions.map(s => `<button class="s">${esc(s)}</button>`).join('') : '<div class="meta">no suggestions</div>')
+    + `<div class="meta">${esc(t.analysis || 'not analysable')}${t.flag ? ' · ' + t.flag : ''}</div>`
+    + `<button class="add">+ Add “${esc(t.token)}” to my dictionary</button>`;
+  pop.style.left = Math.min(rect.left + scrollX, innerWidth - 250) + 'px'; pop.style.top = (rect.bottom + scrollY + 6) + 'px'; pop.style.display = 'block';
+  pop.querySelectorAll('.s').forEach(b => b.onclick = () => { replaceWord(t.token, b.textContent); pop.style.display = 'none'; });
+  pop.querySelector('.add').onclick = async () => { await api('/api/learn', {word: t.token}); pop.style.display = 'none'; toast('Added to your dictionary'); runCheck(); };
+  e.stopPropagation();
+});
+document.addEventListener('click', e => { if (!pop.contains(e.target)) pop.style.display = 'none'; });
+function replaceWord(oldW, newW){
+  const v = ta.value.normalize('NFC'), idx = v.lastIndexOf(oldW); if (idx < 0) return;
+  ta.value = v.slice(0, idx) + newW + v.slice(idx + oldW.length); changed();
+}
+$('#fixAll').onclick = async () => {
+  const r = await api('/api/fix', {text: ta.value, engine});
+  ta.value = r.text; changed();
+  toast(r.changes.length ? r.changes.map(c => `${c.from}→${c.to}`).join(', ') : 'No confident corrections');
+};
+$('#copyBtn').onclick = () => { navigator.clipboard.writeText(ta.value); toast('Copied'); };
+
+/* ---------------- translation ---------------- */
+$('#trBtn').onclick = async () => {
+  const text = $('#trIn').value.trim(); if (!text) return;
+  $('#trMsg').textContent = 'Translating…'; $('#trOut').textContent = '';
+  const r = await api('/api/translate', {text, direction: $('#trDir').value});
+  if (r.error) { $('#trMsg').textContent = r.error; return; }
+  $('#trOut').textContent = r.text;
+  $('#trMsg').textContent = `${r.ms} ms` + (r.unknown_words && r.unknown_words.length ? ` · words our dictionary doesn't know: ${r.unknown_words.join(', ')}` : '');
+};
+$('#trIns').onclick = () => { const t = $('#trOut').textContent; if (t) { ta.focus(); insert(t + ' '); } };
+
+/* ---------------- modes & init ---------------- */
+function setMode(m){
+  mode = m; roman = ''; cands = [];
+  $$('#modeSeg button').forEach(x => x.classList.toggle('on', x.dataset.m === m));
+  if (m === 'phonetic'){ buildLatin();
+    $('#hint').innerHTML = 'Type Kannada in English letters — <kbd>space</kbd> picks the first word, <kbd>1</kbd>–<kbd>6</kbd> pick others, <kbd>Esc</kbd> cancels. Casual spelling is fine: <i>kannada, bharatha, maadidaru</i>.';
+    ta.placeholder = 'Type in English letters: naanu bengalurinalli iddene …';
+  } else { buildKannada();
+    $('#hint').innerHTML = 'Tap a consonant, then a vowel key to add its sign (ಕ + ಆ → ಕಾ). <b>್</b> joins consonants (ಕ ್ ಷ → ಕ್ಷ). Your physical keyboard works too (e.g. Windows Kannada / Nudi layout).';
+    ta.placeholder = 'ಇಲ್ಲಿ ಟೈಪ್ ಮಾಡಿ…';
+  }
+  renderBar(); ta.focus();
+}
+$$('#modeSeg button').forEach(b => b.onclick = () => setMode(b.dataset.m));
+$$('#engineSeg button').forEach(b => b.onclick = () => {
+  if (b.disabled) return; engine = b.dataset.e;
+  $$('#engineSeg button').forEach(x => x.classList.toggle('on', x === b)); changed();
+});
+api('/api/info').then(i => {
+  $$('#engineSeg button').forEach(b => { if (!i.engines.includes(b.dataset.e)) { b.disabled = true; b.title = 'start the server with --mlm to enable'; } });
+  $('#stats').innerHTML = [['Language model', i.lm], ['Transformer', i.transformer || 'off'], ['Translation', i.translator === 'ready' ? i.translator_name : i.translator],
+    ['Dictionary words', i.lexicon.toLocaleString()], ['Roots (FST)', i.roots.toLocaleString()], ['My words', i.user_words]]
+    .map(([a, b]) => `<div class="stat"><span>${a}</span><b>${esc(b)}</b></div>`).join('');
+  if (i.translator !== 'ready') $('#trMsg').textContent = i.translator === 'off' ? 'Start the server with --translate to enable (downloads NLLB once).' : 'Model ' + i.translator + '…';
+});
+setMode('phonetic');
+</script>
+</body>
+</html>
